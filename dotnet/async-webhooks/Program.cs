@@ -29,7 +29,7 @@ return await Env.Run(async () =>
     var line = await Env.SampleLineAsync(client, "Async example");
 
     var handle = await client.Qbd.Invoices.Enqueue.CreateAsync(
-        new InvoiceCreateInput { CustomerId = customerId, Memo = $"Async example {runId}", Lines = new[] { line } },
+        new InvoiceCreateInput { CustomerId = customerId, TransactionDate = DateOnly.FromDateTime(DateTime.Today), Memo = $"Async example {runId}", Lines = new[] { line } },
         new RequestOptions { IdempotencyKey = $"example-{runId}-async-invoice", QueueTtl = TimeSpan.FromHours(1) });
     Console.WriteLine($"Queued request {handle.Id}: status {handle.Request.Status}, waiting reason {handle.Request.WaitingReason ?? "-"}, queue position {handle.Request.QueuePosition?.ToString() ?? "-"}");
 

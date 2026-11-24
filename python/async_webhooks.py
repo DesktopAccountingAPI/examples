@@ -8,6 +8,7 @@ python async_webhooks.py --self-test   # signs and verifies a sample event local
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import sys
@@ -30,6 +31,7 @@ def enqueue_invoice() -> None:
         customer_id, item_id = invoice_parties(client)
         handle = client.qbd.invoices.enqueue.create(
             customer_id=customer_id,
+            transaction_date=dt.date.today(),
             memo=f"async-webhooks example {run}",
             lines=[InvoiceLineCreateInput(item_id=item_id, quantity=1, rate=Decimal("25.00"))],
             queue_ttl=3600,

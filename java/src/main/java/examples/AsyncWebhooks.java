@@ -22,6 +22,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -56,6 +57,7 @@ public final class AsyncWebhooks {
             DesktopAccountingApiClient client = Env.client();
             String runId = Env.runId(args);
             InvoiceCreateInput input = new InvoiceCreateInput(Env.customerId(client))
+                .transactionDate(LocalDate.now())
                 .memo("Async example, run " + runId)
                 .lines(List.of(new InvoiceLineCreateInput().itemId(Env.itemId(client)).quantity(1).rate(new BigDecimal("10.00"))));
             RequestHandle<Invoice> handle = client.qbd().invoices().enqueue().create(input,

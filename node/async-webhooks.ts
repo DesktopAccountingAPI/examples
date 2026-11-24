@@ -65,7 +65,7 @@ if (process.argv.includes("--self-test")) {
   const run = runId();
   const { customerId, itemId } = await invoiceParties(client);
   const handle = await client.qbd.invoices.create(
-    { customerId, memo: `async example ${run}`, lines: [{ itemId, quantity: 1, rate: "25.00" }] },
+    { customerId, transactionDate: new Date().toISOString().slice(0, 10), memo: `async example ${run}`, lines: [{ itemId, quantity: 1, rate: "25.00" }] },
     { async: true, idempotencyKey: `examples-async-${run}`, queueTtl: 3600 },
   );
   console.log(`Accepted: request ${handle.id}, status ${handle.request.status}${handle.request.waitingReason ? ` (${handle.request.waitingReason})` : ""}`);

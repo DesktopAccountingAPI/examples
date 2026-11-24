@@ -7,6 +7,7 @@ python network_drop.py
 
 from __future__ import annotations
 
+import datetime as dt
 from decimal import Decimal
 
 import httpx
@@ -47,6 +48,7 @@ def main() -> None:
         customer_id, item_id = invoice_parties(client)
         raw = client.qbd.invoices.with_raw_response.create(
             customer_id=customer_id,
+            transaction_date=dt.date.today(),
             ref_number=ref_number,
             memo=f"network-drop example {run}",
             lines=[InvoiceLineCreateInput(item_id=item_id, quantity=1, rate=Decimal("10.00"))],

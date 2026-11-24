@@ -22,6 +22,7 @@ return await Env.Run(async () =>
     var response = await client.Qbd.Invoices.CreateWithResponseAsync(new InvoiceCreateInput
     {
         CustomerId = customerId,
+        TransactionDate = DateOnly.FromDateTime(DateTime.Today),
         RefNumber = refNumber,
         Memo = $"Created by the .NET network-drop example, run {runId}",
         Lines = new[] { line },

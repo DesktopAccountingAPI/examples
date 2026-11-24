@@ -31,7 +31,7 @@ const refNumber = `ND${run}`.slice(0, 11);
 const { customerId, itemId } = await invoiceParties(client);
 
 const { data: invoice, response } = await client.qbd.invoices
-  .create({ customerId, refNumber, memo: `network-drop example ${run}`, lines: [{ itemId, quantity: 1, rate: "10.00" }] })
+  .create({ customerId, transactionDate: new Date().toISOString().slice(0, 10), refNumber, memo: `network-drop example ${run}`, lines: [{ itemId, quantity: 1, rate: "10.00" }] })
   .withResponse();
 console.log(`Attempt 2: ${response.status}, Daapi-Idempotent-Replayed: ${response.headers.get("daapi-idempotent-replayed") ?? "false"}`);
 console.log(`Invoice ${invoice.id}, ref ${invoice.refNumber}`);

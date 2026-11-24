@@ -9,6 +9,7 @@ import com.desktopaccountingapi.quickbooksdesktop.models.InvoiceLineCreateInput;
 import com.desktopaccountingapi.quickbooksdesktop.models.InvoiceListParams;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,6 +56,7 @@ public final class NetworkDrop {
             // A reference number unique to this run, to count the invoices the create produced.
             String refNumber = "ND" + runId.substring(Math.max(0, runId.length() - 9));
             InvoiceCreateInput input = new InvoiceCreateInput(Env.customerId(client))
+                .transactionDate(LocalDate.now())
                 .refNumber(refNumber)
                 .memo("network-drop example, run " + runId)
                 .lines(List.of(new InvoiceLineCreateInput().itemId(Env.itemId(client)).quantity(1).rate(new BigDecimal("10.00"))));
