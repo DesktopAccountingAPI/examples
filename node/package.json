@@ -14,7 +14,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@desktopaccountingapi/quickbooks-desktop": "^0.12.2"
+    "@desktopaccountingapi/quickbooks-desktop": "^0.12.3"
   },
   "devDependencies": {
     "@types/node": "24.19.1",
