@@ -33,7 +33,7 @@ The examples create, update and void invoices; `create-invoice` also creates one
 
 `Directory.Build.props` decides how the examples reference the SDK:
 
-- Default: the released `DesktopAccountingAPI.QuickBooksDesktop` package from NuGet, version 0.12.5. `-p:DaapiPackageVersion=<version>` picks another version.
+- Default: the released `DesktopAccountingAPI.QuickBooksDesktop` package from NuGet, version 1.0.0. `-p:DaapiPackageVersion=<version>` picks another version.
 - `-p:UseNuGetPackage=false` (for SDK development): a project reference to `$(SDK_REPOS_DIR)/quickbooks-desktop-dotnet/src/DesktopAccountingApi.QuickBooksDesktop/DesktopAccountingApi.QuickBooksDesktop.csproj`. Without `SDK_REPOS_DIR` the path is `../sdk/quickbooks-desktop-dotnet` relative to this folder. `-p:SdkReposDir=/path` overrides both.
 
 ## Build
@@ -52,7 +52,7 @@ export DAAPI_SECRET_KEY=sk_test_... DAAPI_END_USER_ID=eu_...
 
 dotnet run --project quickstart
 dotnet run --project create-invoice
-dotnet run --project create-invoice -- --run-id 20261005-120000    # repeat a run: the creates are replayed
+dotnet run --project create-invoice -- --run-id 20261005-120000    # A run ID reuses the create and void keys. Replay requires identical input within seven days and an available result. The invoice date can change between runs. Never rerun to check a pending or unknown write.
 dotnet run --project network-drop
 dotnet run --project sync-customers
 dotnet run --project sync-customers -- --slow

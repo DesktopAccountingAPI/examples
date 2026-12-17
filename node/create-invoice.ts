@@ -1,7 +1,7 @@
 // create-invoice: create a uniquely named customer, create an invoice idempotently, update its
-// memo, then void it. Re-running with the same RUN_ID replays the same customer, invoice and void
-// instead of creating duplicates (fixed idempotency keys derived from the run ID), and reads the
-// invoice's current revisionNumber before updating, so a rerun never sends a stale revision.
+// memo, then void it. A run ID reuses the create and void keys. Replay requires identical input
+// within seven days and an available result. The invoice date can change between runs. Never rerun
+// to check a pending or unknown write. Read the current revision before updating.
 //
 //   node create-invoice.ts
 //   RUN_ID=abc123 node create-invoice.ts

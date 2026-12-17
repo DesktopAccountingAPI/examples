@@ -1,9 +1,11 @@
 """create-invoice: create a uniquely named customer and an invoice with a fixed idempotency key,
 update the invoice memo, then void it.
 
-python create_invoice.py        # RUN_ID=<id> repeats a run: the same idempotency keys replay instead of duplicating
+python create_invoice.py        # RUN_ID=<id> reuses the create and void keys
 
-A rerun reads the invoice's current revision_number before updating, so it never sends a stale one.
+A run ID reuses the create and void keys. Replay requires identical input within seven days and an
+available result. The invoice date can change between runs. Never rerun to check a pending or
+unknown write. Read the current revision before updating.
 """
 
 from __future__ import annotations
@@ -34,7 +36,7 @@ def main() -> None:
                 raise SystemExit("The company file needs an active service item (or set DAAPI_ITEM_ID).")
             item_id = items[0].id
 
-        # A fixed key derived from the run ID: re-running with the same RUN_ID replays this create.
+        # The run ID fixes the key. A different invoice date changes the request.
         invoice = client.qbd.invoices.create(
             customer_id=customer.id,
             transaction_date=dt.date.today(),

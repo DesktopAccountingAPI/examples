@@ -30,7 +30,7 @@ node scripts/use-local-sdk.mjs                                        # links it
 
 ```sh
 node quickstart.ts
-node create-invoice.ts                 # RUN_ID=<id> repeats a run: the same idempotency keys replay instead of duplicating
+node create-invoice.ts                 # RUN_ID=<id>: A run ID reuses the create and void keys. Replay requires identical input within seven days and an available result. The invoice date can change between runs. Never rerun to check a pending or unknown write.
 node network-drop.ts
 node sync-customers.ts
 node sync-customers.ts --slow          # SLOW_SECONDS=15 per page by default

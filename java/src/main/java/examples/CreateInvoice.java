@@ -16,9 +16,10 @@ import java.util.List;
 
 /**
  * Creates a uniquely named customer and an invoice with a fixed idempotency key derived from a run
- * ID, updates the memo and voids the invoice. Running again with the same run ID replays the
- * creates and the void, and reads the invoice's current revision before updating, so a rerun never
- * sends a stale revisionNumber.
+ * ID, updates the memo and voids the invoice. A run ID reuses the create and void keys. Replay
+ * requires identical input within seven days and an available result. The invoice date can change
+ * between runs. Never rerun to check a pending or unknown write. Read the current revision before
+ * updating.
  *
  * <p>Arguments: [runId]. Uses DAAPI_ITEM_ID as the line item, else the first active service item.
  */
@@ -40,8 +41,7 @@ public final class CreateInvoice {
                 .transactionDate(LocalDate.now())
                 .memo("Created by the Java SDK example, run " + runId)
                 .lines(List.of(new InvoiceLineCreateInput().itemId(Env.itemId(client)).quantity(2).rate(new BigDecimal("52.75"))));
-            // The same key on every run with this run ID: repeating the call returns the stored invoice
-            // instead of creating a second one.
+            // The run ID fixes the key. A different invoice date changes the request.
             RequestOptions once = RequestOptions.idempotent("example-invoice-" + runId);
             ApiResponse<Invoice> created = client.qbd().invoices().createWithResponse(input, once);
             Invoice invoice = created.data();

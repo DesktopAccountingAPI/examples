@@ -30,7 +30,7 @@ pip install "${SDK_REPOS_DIR:-../sdk}/quickbooks-desktop-python"
 
 ```sh
 python quickstart.py
-python create_invoice.py               # RUN_ID=<id> repeats a run: the same idempotency keys replay instead of duplicating
+python create_invoice.py               # RUN_ID=<id>: A run ID reuses the create and void keys. Replay requires identical input within seven days and an available result. The invoice date can change between runs. Never rerun to check a pending or unknown write.
 python network_drop.py
 python sync_customers.py
 python sync_customers.py --slow        # SLOW_SECONDS=15 per page by default

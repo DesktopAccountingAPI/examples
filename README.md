@@ -5,7 +5,7 @@ Runnable QuickBooks Desktop integrations built on the [Desktop Accounting API](h
 | Example | What it shows |
 | --- | --- |
 | `quickstart` | Health check of the end user's QuickBooks connection, then the first 10 invoices. |
-| `create-invoice` | Create a customer and an invoice with a fixed idempotency key, read the invoice's current `revisionNumber` and update the memo, void the invoice. Re-running with the same run ID replays instead of duplicating. |
+| `create-invoice` | Create a customer and an invoice with a fixed idempotency key, read the invoice's current `revisionNumber` and update the memo, void the invoice. A run ID reuses the create and void keys. Replay requires identical input within seven days and an available result. The invoice date can change between runs. Never rerun to check a pending or unknown write. |
 | `network-drop` | A create whose response is lost on the first attempt. The SDK retries with the same idempotency key and exactly one invoice exists afterwards. |
 | `sync-customers` | Auto-pagination over every customer, 10 per page. `--slow` waits past the cursor idle window to show `CursorExpiredError` with its progress fields and request ID, then restarts the list and skips the IDs it already has. |
 | `async-webhooks` | An async-mode create returning a request handle, then a void of the invoice, plus a small webhook receiver that verifies Standard Webhooks signatures with the SDK helper. |
@@ -13,7 +13,7 @@ Runnable QuickBooks Desktop integrations built on the [Desktop Accounting API](h
 
 ## Packages
 
-The examples install the released SDKs from their public registries, at version **0.12.5**:
+The examples install the released SDKs from their public registries, at version **1.0.0**:
 
 | Language | Folder | Package |
 | --- | --- | --- |

@@ -3,8 +3,9 @@
 //
 //   dotnet run --project create-invoice [-- --run-id <id>]
 //
-// Running again with the same --run-id replays the same creates and void instead of making
-// duplicates, and reads the invoice's current revision before updating so it never sends a stale one.
+// A run ID reuses the create and void keys. Replay requires identical input within seven days and an
+// available result. The invoice date can change between runs. Never rerun to check a pending or
+// unknown write. Read the current revision before updating.
 using DesktopAccountingApi.QuickBooksDesktop;
 using DesktopAccountingApi.QuickBooksDesktop.Models;
 using Examples;
